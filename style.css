@@ -949,13 +949,19 @@ h1 {
     z-index: -1;
     pointer-events: none;
 }
+
 /* TABLET */
 @media (max-width: 1024px) {
     .about::before,
     .nosotros-page::before {
-        left: 35%;
-        width: 85%;
-        height: 500px;
+        left: 0;
+        transform: none;
+
+        width: 100%;
+        height: 400px;
+
+        background-position: center;
+        background-size: contain;
     }
 }
 
@@ -963,9 +969,16 @@ h1 {
 @media (max-width: 768px) {
     .about::before,
     .nosotros-page::before {
-        left: 30%;
-        width: 90%;
-        height: 400px;
+        left: 0;
+        top: 0;
+
+        transform: none;
+
+        width: 100%;
+        height: 300px;
+
+        background-position: center;
+        background-size: contain;
     }
 }
 
@@ -1417,15 +1430,21 @@ h1 {
     }
 }
 
-
 .imagen-valores {
-    text-align: center/* mueve la imagen hacia la izquierda */
+    width: 100%;
+    max-width: 100%;
+    padding: 0 5%;
+    text-align: center;
+    overflow: hidden;
 }
 
 .imagen-valores img {
-    width: 700px;      /* ajusta el tamaño */
-    max-width: 100%;     
-    height: auto;     /* mantiene la proporción */
+    display: block;
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
 }
 /* =========================
    CONTACTOS
