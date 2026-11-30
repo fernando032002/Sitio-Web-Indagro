@@ -41,42 +41,80 @@
 }
 
 /* DISTRIBUCIÓN DE PRODUCTOS */
-.catalogo-productos-grid {
+
+/* =========================
+   DISTRIBUCIÓN DE PRODUCTOS
+========================= */
+
+.lista-productos {
+    width: 100%;
+
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+
     column-gap: 45px;
     row-gap: 50px;
+
     text-align: center;
+    align-items: stretch;
 }
 
-/* PRODUCTO INDIVIDUAL */
+/* =========================
+   PRODUCTO INDIVIDUAL
+========================= */
+
 .catalogo-producto-card {
     min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
     background: transparent;
     border: none;
     border-radius: 0;
     box-shadow: none;
-    overflow: visible;
+
+    overflow: hidden;
+
     transition: transform 0.3s ease;
 }
 
 .catalogo-producto-card:hover {
     transform: translateY(-5px);
-    box-shadow: none;
 }
 
-/* IMÁGENES */
-.catalogo-producto-card img {
-    display: block;
+/* =========================
+   CONTENEDOR DE IMAGEN
+========================= */
+
+.catalogo-imagen {
     width: 100%;
     height: 260px;
-    padding: 0;
 
-    object-fit: contain;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
     background: transparent;
 }
 
+/* IMAGEN GENERAL */
+
+.catalogo-imagen img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+
+    object-fit: contain;
+    object-position: center;
+}
+
 /* INFORMACIÓN DEL PRODUCTO */
+
 .catalogo-producto-info {
     padding: 18px 5px;
 }
@@ -95,100 +133,72 @@
     line-height: 1.8;
 }
 
-/* BOTÓN REGRESAR */
-#backServices {
-    margin-top: 35px;
-}
-
-/* ANIMACIÓN */
-@keyframes aparecerCatalogo {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
 /* =========================
    TAMAÑOS INDIVIDUALES
    CONTROL ELÉCTRICO
 ========================= */
 
-.catalogo-productos-card img.img-control-1 {
+.catalogo-imagen img.img-control-1 {
     width: 90%;
-    height: 280px;
-    margin: auto;
-    object-fit: contain;
+    height: 85%;
 }
 
-.catalogo-producto-card img.img-control-2 {
+.catalogo-imagen img.img-control-2 {
     width: 75%;
-    height: 230px;
-    margin: auto;
-    object-fit: contain;
+    height: 90%;
 }
 
-.catalogo-producto-card img.img-control-3 {
+.catalogo-imagen img.img-control-3 {
     width: 100%;
-    height: 320px;
-    margin: auto;
-    object-fit: contain;
+    height: 100%;
 }
 
 /* =========================
+   TAMAÑOS INDIVIDUALES
    POTENCIA
 ========================= */
 
-.catalogo-producto-card img.img-potencia-1 {
+.catalogo-imagen img.img-potencia-1 {
     width: 85%;
-    height: 250px;
-    margin: auto;
-    object-fit: contain;
+    height: 90%;
 }
 
-.catalogo-producto-card img.img-potencia-2 {
+.catalogo-imagen img.img-potencia-2 {
     width: 100%;
-    height: 300px;
-    margin: auto;
-    object-fit: contain;
+    height: 100%;
 }
 
-.catalogo-producto-card img.img-potencia-3 {
+.catalogo-imagen img.img-potencia-3 {
     width: 80%;
-    height: 220px;
-    margin: auto;
-    object-fit: contain;
+    height: 85%;
 }
 
-/* TABLET */
-@media (max-width: 950px) {
-    .catalogo-productos-grid {
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1000px) {
+
+    .lista-productos {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 30px;
-    }
-}
-
-/* CELULAR */
-@media (max-width: 600px) {
-    .service-detail {
-        margin-top: 35px;
-        padding: 28px 15px;
-    }
-
-    .catalogo-productos-grid {
-        grid-template-columns: 1fr;
         gap: 35px;
     }
 
-    .catalogo-producto-card img {
+}
+
+@media (max-width: 600px) {
+
+    .service-detail {
+        padding: 35px 15px;
+    }
+
+    .lista-productos {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .catalogo-imagen {
         height: 240px;
     }
 
-    .catalogo-producto-info {
-        padding: 15px 5px;
-    }
 }
