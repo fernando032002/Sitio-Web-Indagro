@@ -2116,10 +2116,8 @@ CONTACTO RESPONSIVE
    CORRECCIÓN DE ANCHO RESPONSIVO
 ========================= */
 
-html,
-body {
-    width: 100%;
-    max-width: 100%;
+html {
+    overflow-x: clip;
 }
 
 body {
@@ -2139,6 +2137,7 @@ body {
 /* Imágenes adaptables */
 img {
     max-width: 100%;
+    height: auto;
 }
 
 /* Ajustes para tabletas y celulares */
@@ -2161,4 +2160,18 @@ img {
         width: 100%;
         max-width: 700px;
     }
+}
+/* CONTROL DE ELEMENTOS RESPONSIVOS */
+
+* {
+    min-width: 0;
+}
+
+.producto-card,
+.catalogo-producto-card,
+.contact-item,
+.nosotros-card,
+.footer-columna {
+    min-width: 0;
+    max-width: 100%;
 }
