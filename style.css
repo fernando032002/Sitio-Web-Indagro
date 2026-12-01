@@ -300,6 +300,49 @@ h1 {
 }
 
 
+/* =================================
+   CORRECCIÓN IMAGEN PRINCIPAL MÓVIL
+================================= */
+
+@media screen and (max-width: 800px) {
+
+    .hero {
+        width: 100%;
+        min-height: 100svh;
+        padding: 110px 5% 40px;
+        overflow: hidden;
+    }
+
+    .hero::before {
+        top: 75px;
+        bottom: 0;
+        left: 0;
+        right: 0;
+
+        background-image: url("img/logoextra.jpeg");
+
+        /* Mantener proporciones originales */
+        background-size: contain;
+        background-position: center center;
+        background-repeat: no-repeat;
+
+        opacity: 0.90;
+    }
+
+    .hero-content {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .hero-content img {
+        width: 100%;
+        max-width: 550px;
+        height: auto;
+        object-fit: contain;
+    }
+
+}
+
 /* =========================
    BOTONES
 ========================= */
