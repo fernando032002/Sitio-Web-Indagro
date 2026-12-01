@@ -45,14 +45,14 @@ control: {
 
         {
             nombre: "",
-            imagen: "img/productos/relevadores.jpg",
+            imagen: "img/categorias/img/ce2.png",
             claseImagen: "img-control-2",
             descripcion: ""
         },
 
         {
             nombre: "",
-            imagen: "img/productos/interruptores.jpg",
+            imagen: "img/categorias/img/ce3.png",
             claseImagen: "img-control-3",
             descripcion: ""
         }
