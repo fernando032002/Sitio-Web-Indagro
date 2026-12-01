@@ -921,39 +921,6 @@ h1 {
    NOSOTROS - MARCA DE AGUA
 ========================= */
 
-.about,
-.nosotros-page {
-    position: relative;
-    isolation: isolate;
-}
-
-/* LOGO K */
-.about::before,
-.nosotros-page::before {
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    left: 50%;
-
-    transform: translateX(-50%);
-
-    width: 90%;
-    max-width: 900px;
-    height: 600px;
-
-    background-image: url("img/logoindagro.png");
-
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    opacity: 0.20;
-
-    z-index: -1;
-    pointer-events: none;
-}
 
 /* TABLETAS */
 @media (max-width: 1024px) {
