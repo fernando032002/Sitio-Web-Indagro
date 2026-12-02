@@ -99,7 +99,7 @@ h1 {
     justify-content: space-between;
     align-items: center;
 
-    background: rgba(255, 255, 255, 0.689);
+    background: rgba(255, 255, 255, 0.908);
 
     position: fixed;
     top: 0;
@@ -107,9 +107,9 @@ h1 {
 
     z-index: 1000;
 
-    border-bottom: 2px solid #612951;
+    border-bottom: 2px solid #ffffff;
 
-    box-shadow: 0 4px 20px rgba(29, 28, 32, 0.092);
+    box-shadow: 0 4px 20px rgba(29, 28, 32, 0.748);
 }
 
 
@@ -170,7 +170,7 @@ h1 {
 
     transform: translateY(-3px);
 
-    box-shadow: 0 6px 15px rgba(230, 221, 221, 0.318);
+    box-shadow: 0 6px 15px rgba(255, 255, 255, 0.318);
 }
 
 
