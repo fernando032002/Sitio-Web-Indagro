@@ -170,21 +170,21 @@ control: {
         productos: [
 
             {
-                nombre: "Mantenimiento",
+                nombre: "sssss",
                 imagen: "img/productos/mantenimiento.jpg",
                 descripcion:
                     ""
             },
 
             {
-                nombre: "Instalaciones",
+                nombre: "ssss",
                 imagen: "img/productos/instalaciones.jpg",
                 descripcion:
                     ""
             },
 
             {
-                nombre: "Asesoría técnica",
+                nombre: "sssss",
                 imagen: "img/productos/asesoria.jpg",
                 descripcion:
                     ""
@@ -197,23 +197,97 @@ control: {
 
 
 /* =========================
-   ELEMENTOS DEL CATÁLOGO
+   MOSTRAR Y OCULTAR CATÁLOGOS
 ========================= */
 
-const serviceDetail =
-    document.getElementById("serviceDetail");
+const seccionProductos = document.getElementById("productos");
+const encabezadoProductos = document.querySelector(".productos-encabezado");
+const contenedorProductos = document.querySelector(".productos-contenedor");
 
-const serviceTitle =
-    document.getElementById("serviceTitle");
+const serviceDetail = document.getElementById("serviceDetail");
+const serviceTitle = document.getElementById("serviceTitle");
+const serviceDescription = document.getElementById("serviceDescription");
+const listaProductos = document.getElementById("listaProductos");
+const backServices = document.getElementById("backServices");
 
-const serviceDescription =
-    document.getElementById("serviceDescription");
 
-const listaProductos =
-    document.getElementById("listaProductos");
+/* ABRIR CATÁLOGO AL PRESIONAR VER */
 
-const backServices =
-    document.getElementById("backServices");
+document.querySelectorAll(".producto-boton").forEach(boton => {
+
+    boton.addEventListener("click", () => {
+
+        const categoria = boton.dataset.producto;
+        const servicio = servicios[categoria];
+
+        if (!servicio) return;
+
+        // Cargar información de la categoría
+        serviceTitle.textContent = servicio.titulo;
+        serviceDescription.textContent = servicio.descripcion;
+
+        // Generar tarjetas de productos
+        listaProductos.innerHTML = servicio.productos.map(producto => `
+
+            <article class="catalogo-producto-card">
+
+                <div class="catalogo-imagen">
+
+                    <img
+                        src="${producto.imagen}"
+                        alt="${producto.nombre || servicio.titulo}"
+                        class="${producto.claseImagen || ''}"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="catalogo-producto-info">
+
+                    ${producto.nombre ? `<h3>${producto.nombre}</h3>` : ''}
+
+                    ${producto.descripcion ? `<p>${producto.descripcion}</p>` : ''}
+
+                </div>
+
+            </article>
+
+        `).join("");
+
+        // Ocultar las cinco categorías
+        seccionProductos.classList.add("ocultar-categorias");
+
+        // Mostrar el catálogo seleccionado
+        serviceDetail.classList.add("mostrar");
+
+        // Subir hasta el catálogo
+        serviceDetail.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    });
+
+});
+
+
+/* REGRESAR A LAS CATEGORÍAS */
+
+backServices.addEventListener("click", () => {
+
+    // Ocultar catálogo
+    serviceDetail.classList.remove("mostrar");
+
+    // Mostrar nuevamente las cinco categorías
+    seccionProductos.classList.remove("ocultar-categorias");
+
+    // Regresar al encabezado de productos
+    encabezadoProductos.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+});
 
 
 /* =========================
