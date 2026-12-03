@@ -41,20 +41,6 @@ control: {
             imagen: "img/categorias/img/ce1.png",
             claseImagen: "img-control-1",
             descripcion: ""
-        },
-
-        {
-            nombre: "",
-            imagen: "img/categorias/img/ce2.png",
-            claseImagen: "img-control-2",
-            descripcion: ""
-        },
-
-        {
-            nombre: "",
-            imagen: "img/categorias/img/ce3.png",
-            claseImagen: "img-control-3",
-            descripcion: ""
         }
 
     ]
