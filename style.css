@@ -5,14 +5,17 @@
 * {
     margin: 0;
     padding: 0;
+    min-width: 0;
     box-sizing: border-box;
 }
 
 html {
     scroll-behavior: smooth;
+    overflow-x: clip;
 }
 
 body {
+    margin: 0;
     font-family: 'Poppins', sans-serif;
     background: #ffffff;
     color: #222;
@@ -27,7 +30,7 @@ body {
 
 @font-face {
     font-family: 'Nasalization';
-    src: url('fonts/nasalization-rg.otf') format('truetype');
+    src: url('fonts/nasalization-rg.otf') format('opentype');
     font-weight: normal;
     font-style: normal;
 }
@@ -44,12 +47,6 @@ h1 {
     text-shadow: 4px 2px 4px rgb(56, 55, 55);
 }
 
-/* MENÚ */
-.nav a {
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 600;
-}
-
 /* TÍTULOS DE SECCIONES */
 .section-title h1,
 .about h1 {
@@ -63,27 +60,6 @@ h1 {
     font-size: 50px;
     font-weight: 800;
     text-shadow: 2px 2px 4px rgba(108, 107, 107, 0.933);
-}
-
-/* =========================
-   TÍTULOS DEL CATÁLOGO
-========================= */
-
-.service-detail h2 {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 36px;
-    font-weight: 800;
-    color: #12366c;
-}
-
-/* DESCRIPCIÓN DEL CATÁLOGO */
-
-.service-detail > p {
-    font-family: 'Poppins', sans-serif;
-    font-size: 17px;
-    font-weight: 400;
-    color: #555;
-    line-height: 1.7;
 }
 
 /* =========================
@@ -163,6 +139,8 @@ h1 {
     background: #0b316e;
 
     transition: all 0.3s ease;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
 }
 
 .nav a:hover {
@@ -1517,6 +1495,7 @@ text-align: center;
 
 }
 
+.contact-info h1,
 .contact-info h2 {
 font-size: 42px;
 
@@ -1748,20 +1727,10 @@ CONTACTO RESPONSIVE
 ========================= */
 
 @media (max-width: 800px) {
-
-.contact {
-    padding: 80px 5%;
-}
-
-
-.contact-info {
-    padding: 35px 20px;
-}
-
-
-.contact-info h2 {
-    font-size: 32px;
-}
+    .contact { padding: 80px 5%; }
+    .contact-info { padding: 35px 25px; }
+    .contact-info h1,
+    .contact-info h2 { font-size: 32px; }
 
 
 .contact-items {
@@ -2103,31 +2072,12 @@ CONTACTO RESPONSIVE
     }
 
 
-    .contact {
-        padding: 80px 5%;
-    }
-
-
-    .contact-info {
-        padding: 35px 25px;
-    }
-
-
-    .contact-info h2 {
-        font-size: 32px;
-    }
-
-
     .promotion h2 {
         font-size: 36px;
     }
 
 
     .footer {
-        flex-direction: column;
-
-        gap: 15px;
-
         text-align: center;
     }
 
@@ -2159,16 +2109,8 @@ CONTACTO RESPONSIVE
 
 }
 /* =========================
-   CORRECCIÓN DE ANCHO RESPONSIVO
+   AJUSTES DE ANCHO RESPONSIVO
 ========================= */
-
-html {
-    overflow-x: clip;
-}
-
-body {
-    margin: 0;
-}
 
 /* Evitar desbordamientos en contenedores */
 .productos,
@@ -2208,10 +2150,6 @@ img {
     }
 }
 /* CONTROL DE ELEMENTOS RESPONSIVOS */
-
-* {
-    min-width: 0;
-}
 
 .producto-card,
 .catalogo-producto-card,

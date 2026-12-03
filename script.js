@@ -1,3 +1,4 @@
+
 /* =========================
    MENÚ MÓVIL
 ========================= */
@@ -7,175 +8,119 @@ const nav = document.querySelector(".nav");
 
 if (menuBtn && nav) {
     menuBtn.addEventListener("click", () => {
-        nav.classList.toggle("active");
+        const abierto = nav.classList.toggle("active");
+
+        menuBtn.setAttribute("aria-expanded", String(abierto));
+        menuBtn.setAttribute(
+            "aria-label",
+            abierto ? "Cerrar menú" : "Abrir menú"
+        );
+    });
+
+    nav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+            nav.classList.remove("active");
+            menuBtn.setAttribute("aria-expanded", "false");
+            menuBtn.setAttribute("aria-label", "Abrir menú");
+        });
     });
 }
 
 
 /* =========================
-   CERRAR MENÚ AL SELECCIONAR
-========================= */
-
-document.querySelectorAll(".nav a").forEach(link => {
-    link.addEventListener("click", () => {
-        nav?.classList.remove("active");
-    });
-});
-
-
-/* =========================
-   CATÁLOGO DE PRODUCTOS
+   DATOS DEL CATÁLOGO
 ========================= */
 
 const servicios = {
 
-control: {
-    titulo: "CONTROL ELÉCTRICO",
-
-    descripcion: "",
-
-    productos: [
-
-        {
-            nombre: "",
-            imagen: "img/categorias/img/ce1.png",
-            claseImagen: "img-control-1",
-            descripcion: ""
-        }
-
-    ]
-},
-      
-
+    control: {
+        titulo: "CONTROL ELÉCTRICO",
+        descripcion: "CONTAMOS CON LO NECESARIO PARA EL CONTROL DE TUS EQUIPOS O PROCESOS EN LAS MEJORES MARCAS",
+        productos: [
+            {
+                nombre: "", // Sustituir por el nombre correcto.
+                imagen: "img/categorias/img/CE1.png",
+                claseImagen: "img-control-1",
+                descripcion: ""
+            }
+        ]
+    },
 
     potencia: {
         titulo: "POTENCIA",
-
-        descripcion:
-            "",
-
+        descripcion: "",
         productos: [
-
             {
                 nombre: "",
                 imagen: "img/categorias/img/p1.jpeg",
-                descripcion:
-                    ""
-            },
-
-            {
-                nombre: "",
-                imagen: "img/categorias/img/p2.jpeg",
-                descripcion:
-                    ""
-            },
-
-            {
-                nombre: "",
-                imagen: "img/categorias/img/p3.jpeg",
-                descripcion:
-                    ""
+                descripcion: ""
             }
-
         ]
     },
-
 
     hidraulica: {
         titulo: "HIDRÁULICA",
-
-        descripcion:
-            "",
-
+        descripcion: "",
         productos: [
-
             {
                 nombre: "",
                 imagen: "img/productos/bombas.jpg",
-                descripcion:
-                    ""
+                descripcion: ""
             },
-
             {
                 nombre: "",
                 imagen: "img/productos/valvulas.jpg",
-                descripcion:
-                    ""
+                descripcion: ""
             },
-
             {
                 nombre: "",
                 imagen: "img/productos/mangueras.jpg",
-                descripcion:
-                    ""
+                descripcion: ""
             }
-
         ]
     },
-
 
     automatizacion: {
         titulo: "AUTOMATIZACIÓN",
-
-        descripcion:"",
-            
-
+        descripcion: "",
         productos: [
-
             {
                 nombre: "",
                 imagen: "img/productos/sensores.jpg",
-                descripcion:
-                    ""
+                descripcion: ""
             },
-
             {
                 nombre: "",
                 imagen: "img/productos/variadores.jpg",
-                descripcion:
-                    ""
+                descripcion: ""
             },
-
             {
                 nombre: "",
                 imagen: "img/productos/plc.jpg",
-                descripcion:
-                    ""
+                descripcion: ""
             }
-
         ]
     },
 
-
     servicios: {
         titulo: "SERVICIOS",
-
-        descripcion:
-            "Conoce algunos de los servicios que puede ofrecer IndAgro.",
-
+        descripcion: "Conoce algunos de los servicios que puede ofrecer IndAgro.",
         productos: [
-
             {
                 nombre: "sssss",
                 imagen: "img/productos/mantenimiento.jpg",
-                descripcion:
-                    ""
+                descripcion: ""
             },
-
             {
                 nombre: "ssss",
                 imagen: "img/productos/instalaciones.jpg",
-                descripcion:
-                    ""
+                descripcion: ""
             },
-
             {
                 nombre: "sssss",
                 imagen: "img/productos/asesoria.jpg",
-                descripcion:
-                    ""
+                descripcion: ""
             }
-
         ]
     }
 
@@ -188,97 +133,14 @@ control: {
 
 const seccionProductos = document.getElementById("productos");
 const encabezadoProductos = document.querySelector(".productos-encabezado");
-const contenedorProductos = document.querySelector(".productos-contenedor");
 
 const serviceDetail = document.getElementById("serviceDetail");
 const serviceTitle = document.getElementById("serviceTitle");
 const serviceDescription = document.getElementById("serviceDescription");
+
 const listaProductos = document.getElementById("listaProductos");
 const backServices = document.getElementById("backServices");
 
-
-/* ABRIR CATÁLOGO AL PRESIONAR VER */
-
-document.querySelectorAll(".producto-boton").forEach(boton => {
-
-    boton.addEventListener("click", () => {
-
-        const categoria = boton.dataset.producto;
-        const servicio = servicios[categoria];
-
-        if (!servicio) return;
-
-        // Cargar información de la categoría
-        serviceTitle.textContent = servicio.titulo;
-        serviceDescription.textContent = servicio.descripcion;
-
-        // Generar tarjetas de productos
-        listaProductos.innerHTML = servicio.productos.map(producto => `
-
-            <article class="catalogo-producto-card">
-
-                <div class="catalogo-imagen">
-
-                    <img
-                        src="${producto.imagen}"
-                        alt="${producto.nombre || servicio.titulo}"
-                        class="${producto.claseImagen || ''}"
-                        loading="lazy"
-                    >
-
-                </div>
-
-                <div class="catalogo-producto-info">
-
-                    ${producto.nombre ? `<h3>${producto.nombre}</h3>` : ''}
-
-                    ${producto.descripcion ? `<p>${producto.descripcion}</p>` : ''}
-
-                </div>
-
-            </article>
-
-        `).join("");
-
-        // Ocultar las cinco categorías
-        seccionProductos.classList.add("ocultar-categorias");
-
-        // Mostrar el catálogo seleccionado
-        serviceDetail.classList.add("mostrar");
-
-        // Subir hasta el catálogo
-        serviceDetail.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-
-    });
-
-});
-
-
-/* REGRESAR A LAS CATEGORÍAS */
-
-backServices.addEventListener("click", () => {
-
-    // Ocultar catálogo
-    serviceDetail.classList.remove("mostrar");
-
-    // Mostrar nuevamente las cinco categorías
-    seccionProductos.classList.remove("ocultar-categorias");
-
-    // Regresar al encabezado de productos
-    encabezadoProductos.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-
-});
-
-
-/* =========================
-   MOSTRAR PRODUCTOS
-========================= */
 
 function mostrarCategoria(clave) {
 
@@ -286,6 +148,7 @@ function mostrarCategoria(clave) {
 
     if (
         !categoria ||
+        !seccionProductos ||
         !serviceDetail ||
         !serviceTitle ||
         !serviceDescription ||
@@ -295,130 +158,110 @@ function mostrarCategoria(clave) {
         return;
     }
 
-    // Actualizar título y descripción
     serviceTitle.textContent = categoria.titulo;
-
     serviceDescription.textContent = categoria.descripcion;
 
-    // Limpiar productos anteriores
     listaProductos.replaceChildren();
 
+    // Mostrar una sola imagen grande en Control Eléctrico.
+    listaProductos.classList.toggle(
+        "catalogo-control-unico",
+        clave === "control"
+    );
 
-    // Crear tarjetas de productos
-    categoria.productos.forEach(producto => {
+    categoria.productos.forEach((producto) => {
 
         const tarjeta = document.createElement("article");
-
         tarjeta.className = "catalogo-producto-card";
 
+        const contenedorImagen = document.createElement("div");
+        contenedorImagen.className = "catalogo-imagen";
 
-        // Imagen
         const imagen = document.createElement("img");
 
         imagen.src = producto.imagen;
-
-        imagen.alt = producto.nombre;
-
+        imagen.alt = producto.nombre || categoria.titulo;
         imagen.loading = "lazy";
 
-        // Asignar tamaño individual a cada imagen
-            imagen.className = producto.claseImagen || "";
+        if (producto.claseImagen) {
+            imagen.classList.add(producto.claseImagen);
+        }
 
-            imagen.addEventListener("error", () => {
+        imagen.addEventListener("error", () => {
 
-            imagen.alt = `Imagen pendiente: ${producto.nombre}`;
+            imagen.alt = `No se pudo cargar la imagen: ${
+                producto.nombre || categoria.titulo
+            }`;
 
             imagen.classList.add("imagen-no-disponible");
 
         }, { once: true });
 
+        contenedorImagen.appendChild(imagen);
+        tarjeta.appendChild(contenedorImagen);
 
-        // Contenido
-        const contenido = document.createElement("div");
+        if (producto.nombre || producto.descripcion) {
 
-        contenido.className = "catalogo-producto-info";
+            const contenido = document.createElement("div");
+            contenido.className = "catalogo-producto-info";
 
+            if (producto.nombre) {
 
-        // Nombre
-        const nombre = document.createElement("h3");
+                const nombre = document.createElement("h3");
+                nombre.textContent = producto.nombre;
 
-        nombre.textContent = producto.nombre;
+                contenido.appendChild(nombre);
+            }
 
+            if (producto.descripcion) {
 
-        // Descripción
-        const descripcion = document.createElement("p");
+                const descripcion = document.createElement("p");
+                descripcion.textContent = producto.descripcion;
 
-        descripcion.textContent = producto.descripcion;
+                contenido.appendChild(descripcion);
+            }
 
-
-        // Agregar elementos
-        contenido.append(nombre, descripcion);
-
-        tarjeta.append(imagen, contenido);
+            tarjeta.appendChild(contenido);
+        }
 
         listaProductos.appendChild(tarjeta);
 
     });
 
-
-    // Mostrar catálogo
+    seccionProductos.classList.add("ocultar-categorias");
     serviceDetail.classList.add("mostrar");
 
-
-    // Desplazarse al catálogo
-    setTimeout(() => {
-
-        const top =
-            serviceDetail.getBoundingClientRect().top +
-            window.scrollY - 110;
-
-        window.scrollTo({
-            top: top,
-            behavior: "smooth"
-        });
-
-    }, 100);
+    serviceDetail.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
 
 }
 
 
-/* =========================
-   BOTONES DE CATEGORÍAS
-========================= */
-
-document.querySelectorAll(
-    ".producto-boton[data-producto]"
-).forEach(boton => {
+// Eventos de los botones de categorías.
+document.querySelectorAll(".producto-boton[data-producto]").forEach((boton) => {
 
     boton.addEventListener("click", () => {
-
-        const clave = boton.dataset.producto;
-
-        mostrarCategoria(clave);
-
+        mostrarCategoria(boton.dataset.producto);
     });
 
 });
 
 
-/* =========================
-   REGRESAR A CATEGORÍAS
-========================= */
-
-if (backServices && serviceDetail) {
+// Regresar al catálogo de categorías.
+if (backServices && serviceDetail && seccionProductos) {
 
     backServices.addEventListener("click", () => {
 
         serviceDetail.classList.remove("mostrar");
+        seccionProductos.classList.remove("ocultar-categorias");
 
-        document.querySelector(
-            ".productos-contenedor"
-        )?.scrollIntoView({
+        listaProductos?.classList.remove("catalogo-control-unico");
 
+        (encabezadoProductos || seccionProductos).scrollIntoView({
             behavior: "smooth",
-
             block: "start"
-
         });
 
     });
@@ -426,62 +269,44 @@ if (backServices && serviceDetail) {
 }
 
 
-/* ==================================
+/* =========================
    CARRUSEL AUTOMÁTICO - NOSOTROS
-================================== */
+========================= */
 
-const carrusel =
-    document.querySelector(".nosotros-carousel");
+const carrusel = document.querySelector(".nosotros-carousel");
 
 if (carrusel) {
 
-    const track =
-        carrusel.querySelector(".carousel-track");
+    const track = carrusel.querySelector(".carousel-track");
+    const slides = carrusel.querySelectorAll(".carousel-slide");
 
-    const slides =
-        carrusel.querySelectorAll(".carousel-slide");
+    const anterior = carrusel.querySelector(".carousel-btn.prev");
+    const siguiente = carrusel.querySelector(".carousel-btn.next");
 
-    const anterior =
-        carrusel.querySelector(".carousel-btn.prev");
-
-    const siguiente =
-        carrusel.querySelector(".carousel-btn.next");
-
-    const indicadores =
-        carrusel.querySelectorAll(
-            ".carousel-indicators button"
-        );
-
+    const indicadores = carrusel.querySelectorAll(
+        ".carousel-indicators button"
+    );
 
     if (track && slides.length && anterior && siguiente) {
 
         let indice = 0;
-
         let intervalo;
 
-
-        // Mostrar imagen
         function mostrarImagen(posicion) {
 
-            indice =
-                (posicion + slides.length) % slides.length;
+            indice = (posicion + slides.length) % slides.length;
 
-            track.style.transform =
-                `translateX(-${indice * 100}%)`;
+            track.style.transform = `translateX(-${indice * 100}%)`;
 
             indicadores.forEach((boton, i) => {
 
-                boton.classList.toggle(
-                    "active",
-                    i === indice
-                );
+                boton.classList.toggle("active", i === indice);
 
             });
 
         }
 
 
-        // Iniciar reproducción automática
         function iniciarCarrusel() {
 
             clearInterval(intervalo);
@@ -495,33 +320,27 @@ if (carrusel) {
         }
 
 
-        // Botón siguiente
         siguiente.addEventListener("click", () => {
 
             mostrarImagen(indice + 1);
-
             iniciarCarrusel();
 
         });
 
 
-        // Botón anterior
         anterior.addEventListener("click", () => {
 
             mostrarImagen(indice - 1);
-
             iniciarCarrusel();
 
         });
 
 
-        // Indicadores
         indicadores.forEach((boton, i) => {
 
             boton.addEventListener("click", () => {
 
                 mostrarImagen(i);
-
                 iniciarCarrusel();
 
             });
@@ -529,48 +348,42 @@ if (carrusel) {
         });
 
 
-        // Pausar al pasar el cursor
         carrusel.addEventListener("mouseenter", () => {
-
             clearInterval(intervalo);
-
         });
 
-
-        // Reanudar al retirar el cursor
         carrusel.addEventListener("mouseleave", iniciarCarrusel);
 
 
-        // Iniciar carrusel
         mostrarImagen(0);
-
         iniciarCarrusel();
 
     }
 
 }
 
+
 /* =========================
    MOSTRAR / OCULTAR CORREOS
 ========================= */
 
-const btnCorreos =
-    document.getElementById("btnCorreos");
-
-const correos =
-    document.getElementById("correos");
-
+const btnCorreos = document.getElementById("btnCorreos");
+const correos = document.getElementById("correos");
 
 if (btnCorreos && correos) {
 
     btnCorreos.addEventListener("click", () => {
 
-        correos.classList.toggle("mostrar");
+        const visible = correos.classList.toggle("mostrar");
 
-        btnCorreos.textContent =
-            correos.classList.contains("mostrar")
-                ? "OCULTAR CORREOS"
-                : "VER CORREOS";
+        btnCorreos.textContent = visible
+            ? "OCULTAR CORREOS"
+            : "VER CORREOS";
+
+        btnCorreos.setAttribute(
+            "aria-expanded",
+            String(visible)
+        );
 
     });
 
