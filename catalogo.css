@@ -28,7 +28,7 @@
 /* DESCRIPCIÓN GENERAL DESTACADA */
 .service-detail > p {
     color: #000000;
-    background: linear-gradient(135deg, #90b7d9, #9dacf9);
+    background: linear-gradient(135deg, #d1e9fe, #9dacf9);
 
     font-family: 'Poppins', sans-serif;
     font-size: 18px;
@@ -125,8 +125,7 @@
     max-width: 1200px;
     margin: 0 auto;
     background: transparent;
-    border: 0;
-    box-shadow: none;
+    
 }
 
 .lista-productos.catalogo-control-unico .catalogo-imagen {
@@ -179,10 +178,26 @@
         font-size: 27px;
     }
 
-    .service-detail > p {
-        font-size: 15px;
-        margin-bottom: 30px;
-    }
+    /* DESCRIPCIÓN DE LA CATEGORÍA */
+.service-detail > p {
+    color: #16436a;
+    background: #eef5fc;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.8;
+    text-align: center;
+
+    max-width: 1250px;
+    padding: 25px 35px;
+    margin: 20px auto 45px;
+
+    border-left: 6px solid #ff8c00;
+    border-radius: 8px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+}
 
     .lista-productos {
         grid-template-columns: 1fr;

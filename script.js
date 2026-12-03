@@ -39,7 +39,7 @@ const servicios = {
         productos: [
             {
                 nombre: "", // Sustituir por el nombre correcto.
-                imagen: "img/categorias/img/CE1.png",
+                imagen: "img/categorias/img/contr.jpeg",
                 claseImagen: "img-control-1",
                 descripcion: ""
             }
