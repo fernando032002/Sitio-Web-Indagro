@@ -39,7 +39,7 @@ const servicios = {
         productos: [
             {
                 nombre: "", // Sustituir por el nombre correcto.
-                imagen: "img/categorias/img/contr.jpeg",
+                imagen: "img/categorias/img/control.png",
                 claseImagen: "img-control-1",
                 descripcion: ""
             }
@@ -48,11 +48,11 @@ const servicios = {
 
     potencia: {
         titulo: "POTENCIA",
-        descripcion: "",
+        descripcion: "SOLUCIONAMOS TUS NECESIDADES DE MOTORES ELECTRICOS AC, IECNEMA, Y REDUCTORES DE VELOCIDAD",
         productos: [
             {
                 nombre: "",
-                imagen: "img/categorias/img/P1.PNG",
+                imagen: "img/categorias/img/potencia.png",
                 
                 descripcion: ""
             }
@@ -61,21 +61,11 @@ const servicios = {
 
     hidraulica: {
         titulo: "HIDRÁULICA",
-        descripcion: "",
+        descripcion: "BOMBAS MOTORES Y VÁLVULAS PARA SUS SISTEMAS DE POTENCIA HIDRÁULICA",
         productos: [
             {
                 nombre: "",
-                imagen: "img/productos/bombas.jpg",
-                descripcion: ""
-            },
-            {
-                nombre: "",
-                imagen: "img/productos/valvulas.jpg",
-                descripcion: ""
-            },
-            {
-                nombre: "",
-                imagen: "img/productos/mangueras.jpg",
+                imagen: "img/categorias/img/hidraulica.png",
                 descripcion: ""
             }
         ]
@@ -167,7 +157,7 @@ function mostrarCategoria(clave) {
     // Mostrar una sola imagen grande en Control Eléctrico.
     listaProductos.classList.toggle(
         "catalogo-control-unico",
-        clave === "control" || clave == "potencia"
+        clave === "control" || clave == "potencia" || clave == "hidraulica"
     );
 
     categoria.productos.forEach((producto) => {

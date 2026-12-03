@@ -413,7 +413,7 @@ h1 {
 
 .productos {
     padding: 100px 4% 90px;
-    background: linear-gradient(135deg, #dfe3f0, #e9eff9);
+    background: linear-gradient(135deg, #ffffffc6, #ffffff);
     position: relative;
     overflow: hidden;
 }
@@ -428,8 +428,8 @@ h1 {
 
 .productos-encabezado .subtitulo {
     display: block;
-    color: #861080;
-    font-size: 17px;
+    color: #94138e;
+    font-size: 18px;
     font-weight: 800;
     letter-spacing: 7px;
     margin-bottom: 8px;
@@ -444,9 +444,9 @@ h1 {
 }
 
 .productos-encabezado p {
-    color: #687894;
+    color: #7e099e;
     font-family: 'Poppins', sans-serif;
-    font-size: 17px;
+    font-size: 20px;
     line-height: 1.7;
 }
 
@@ -710,7 +710,7 @@ h1 {
     max-width: 1200px;
 
     margin: 50px auto 0;
-    padding: 45px;
+    padding: 44px;
 
     background: #ffffff;
 
@@ -719,7 +719,7 @@ h1 {
 
     text-align: center;
 
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 20px 50px rgba(34, 17, 129, 0.515);
 
     animation: aparecerProducto 0.5s ease;
 }
@@ -805,10 +805,10 @@ h1 {
 .catalogo-producto-card:hover {
     transform: translateY(-6px);
 
-    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.16);
+    box-shadow: 0 12px 25px rgba(142, 64, 64, 0.16);
 }
 
-/* IMÁGENES */
+/* IMÁGENES color de fondo */
 
 .catalogo-producto-card img {
     display: block;
@@ -820,7 +820,7 @@ h1 {
 
     object-fit: contain;
 
-    background: #f4f6fa;
+    background: #ffffff00;
 }
 
 /* INFORMACIÓN */
