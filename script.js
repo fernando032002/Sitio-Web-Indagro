@@ -52,7 +52,8 @@ const servicios = {
         productos: [
             {
                 nombre: "",
-                imagen: "img/categorias/img/p1.jpeg",
+                imagen: "img/categorias/img/P1.PNG",
+                
                 descripcion: ""
             }
         ]
@@ -166,7 +167,7 @@ function mostrarCategoria(clave) {
     // Mostrar una sola imagen grande en Control Eléctrico.
     listaProductos.classList.toggle(
         "catalogo-control-unico",
-        clave === "control"
+        clave === "control" || clave == "potencia"
     );
 
     categoria.productos.forEach((producto) => {
