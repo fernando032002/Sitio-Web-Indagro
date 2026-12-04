@@ -157,7 +157,7 @@
     grid-column: 1 / -1;
     width: 100%;
     max-width: 100%;
-    height: 890px;
+    height: 750px;
     margin: 0;
     position: relative;
     overflow: hidden;
@@ -222,7 +222,7 @@
 
 .lista-productos.catalogo-control-unico .catalogo-imagen {
     width: 100%;
-    height: 850px;
+    height: 740px;
     padding: 0;
     overflow: hidden;
     background: transparent;
