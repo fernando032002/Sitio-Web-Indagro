@@ -270,7 +270,7 @@ function iniciarCarruselAutomatizacion() {
 
     intervaloAutomatizacion = setInterval(() => {
         document.querySelector(".automatizacion-siguiente").click();
-    }, 6000); // 6000 = 6 segundos
+    }, 12000); // 12000 = 12 segundos
 }
 
 function detenerCarruselAutomatizacion() {
