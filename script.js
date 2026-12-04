@@ -259,7 +259,25 @@ function mostrarCategoria(clave) {
     });
 
 }
+/* =========================
+   CARRUSEL AUTOMÁTICO AUTOMATIZACIÓN
+========================= */
 
+let intervaloAutomatizacion;
+
+function iniciarCarruselAutomatizacion() {
+    detenerCarruselAutomatizacion();
+
+    intervaloAutomatizacion = setInterval(() => {
+        document.querySelector(".automatizacion-siguiente").click();
+    }, 6000); // 6000 = 6 segundos
+}
+
+function detenerCarruselAutomatizacion() {
+    clearInterval(intervaloAutomatizacion);
+}
+
+iniciarCarruselAutomatizacion();
 
 // Eventos de los botones de categorías.
 document.querySelectorAll(".producto-boton[data-producto]").forEach((boton) => {
