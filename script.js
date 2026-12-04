@@ -48,7 +48,7 @@ const servicios = {
 
     potencia: {
         titulo: "POTENCIA",
-        descripcion: "SOLUCIONAMOS TUS NECESIDADES DE MOTORES ELECTRICOS AC, IECNEMA, Y REDUCTORES DE VELOCIDAD",
+        descripcion: "SOLUCIONAMOS TUS NECESIDADES DE MOTORES ELECTRICOS AC, IEC/NEMA, Y REDUCTORES DE VELOCIDAD",
         productos: [
             {
                 nombre: "",
@@ -64,7 +64,7 @@ const servicios = {
         descripcion: "BOMBAS MOTORES Y VÁLVULAS PARA SUS SISTEMAS DE POTENCIA HIDRÁULICA",
         productos: [
             {
-                nombre: "",
+                nombre: "hshdhshhs",
                 imagen: "img/categorias/img/hidraulica.png",
                 descripcion: ""
             }
@@ -79,16 +79,6 @@ const servicios = {
                 nombre: "",
                 imagen: "img/productos/sensores.jpg",
                 descripcion: ""
-            },
-            {
-                nombre: "",
-                imagen: "img/productos/variadores.jpg",
-                descripcion: ""
-            },
-            {
-                nombre: "",
-                imagen: "img/productos/plc.jpg",
-                descripcion: ""
             }
         ]
     },
@@ -101,17 +91,8 @@ const servicios = {
                 nombre: "sssss",
                 imagen: "img/productos/mantenimiento.jpg",
                 descripcion: ""
-            },
-            {
-                nombre: "ssss",
-                imagen: "img/productos/instalaciones.jpg",
-                descripcion: ""
-            },
-            {
-                nombre: "sssss",
-                imagen: "img/productos/asesoria.jpg",
-                descripcion: ""
             }
+
         ]
     }
 
@@ -189,7 +170,7 @@ function mostrarCategoria(clave) {
         }, { once: true });
 
         contenedorImagen.appendChild(imagen);
-        tarjeta.appendChild(contenedorImagen);
+        
 
         if (producto.nombre || producto.descripcion) {
 
@@ -214,7 +195,7 @@ function mostrarCategoria(clave) {
 
             tarjeta.appendChild(contenido);
         }
-
+        tarjeta.appendChild(contenedorImagen);
         listaProductos.appendChild(tarjeta);
 
     });
