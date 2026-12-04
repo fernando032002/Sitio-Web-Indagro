@@ -133,7 +133,7 @@ h1 {
 
     padding: 11px 18px;
 
-    border: 2px solid #000000;
+    border: 2px solid #070707;
     border-radius: 8px;
 
     background: #0b316e;
@@ -144,11 +144,11 @@ h1 {
 }
 
 .nav a:hover {
-    background: #0d2ed3d6;
+    background: #0e1f73;
 
     transform: translateY(-3px);
 
-    box-shadow: 0 6px 15px rgba(255, 255, 255, 0.318);
+    box-shadow: 0 6px 15px rgba(255, 255, 255, 0.466);
 }
 
 
@@ -159,11 +159,11 @@ h1 {
 .menu-btn {
     display: none;
 
-    border: 2px solid #241d22;
+    border: 2px solid #000000;
 
-    background: #241d22;
+    background: #ffffffa1;
 
-    color: #ffffff;
+    color: #000000;
 
     font-size: 25px;
 
@@ -354,7 +354,7 @@ h1 {
 
     transform: translateY(-4px);
 
-    box-shadow: 0 12px 25px rgba(77, 86, 155, 0.652);
+    box-shadow: 0 12px 25px rgba(63, 87, 150, 0.655);
 }
 
 
