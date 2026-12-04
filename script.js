@@ -73,13 +73,14 @@ const servicios = {
 
     automatizacion: {
         titulo: "AUTOMATIZACIÓN",
-        descripcion: "",
+        descripcion: "PONEMOS A TU DISPOSICIÓN PLC’s, HMI, MÓDULOS, SENSORES DE PROCESO, DETECCIÓN Y LO NECESARIO PARA LA AUTOMATIZACIÓN DE TU PROCESO O EQUIPO.",
         productos: [
             {
-                nombre: "",
-                imagen: "img/productos/sensores.jpg",
-                descripcion: ""
-            }
+            imagen: "img/categorias/img/automatizacion.png"
+        },
+        {
+            imagen: "img/categorias/img/marcas.png"
+        }
         ]
     },
 
@@ -140,6 +141,55 @@ function mostrarCategoria(clave) {
         "catalogo-control-unico",
         clave === "control" || clave == "potencia" || clave == "hidraulica"
     );
+    listaProductos.classList.toggle(
+        "automatizacion-carrusel-activo",
+        clave === "automatizacion"
+    );
+    if (clave === "automatizacion") {
+
+    const carrusel = document.createElement("div");
+    carrusel.className = "automatizacion-carrusel";
+
+    const imagen = document.createElement("img");
+    imagen.src = categoria.productos[0].imagen;
+    imagen.alt = "Equipos de automatización industrial";
+
+    const anterior = document.createElement("button");
+    anterior.type = "button";
+    anterior.className = "automatizacion-anterior";
+    anterior.textContent = "❮";
+    anterior.setAttribute("aria-label", "Imagen anterior");
+
+    const siguiente = document.createElement("button");
+    siguiente.type = "button";
+    siguiente.className = "automatizacion-siguiente";
+    siguiente.textContent = "❯";
+    siguiente.setAttribute("aria-label", "Imagen siguiente");
+
+    let indice = 0;
+
+    function cambiarImagen(posicion) {
+        indice = (posicion + categoria.productos.length) %
+                 categoria.productos.length;
+
+        imagen.src = categoria.productos[indice].imagen;
+    }
+
+    anterior.addEventListener("click", () => {
+        cambiarImagen(indice - 1);
+    });
+
+    siguiente.addEventListener("click", () => {
+        cambiarImagen(indice + 1);
+    });
+
+    carrusel.appendChild(imagen);
+    carrusel.appendChild(anterior);
+    carrusel.appendChild(siguiente);
+
+    listaProductos.appendChild(carrusel);
+}
+    if (clave !== "automatizacion") {
 
     categoria.productos.forEach((producto) => {
 
@@ -199,7 +249,7 @@ function mostrarCategoria(clave) {
         listaProductos.appendChild(tarjeta);
 
     });
-
+}
     seccionProductos.classList.add("ocultar-categorias");
     serviceDetail.classList.add("mostrar");
 

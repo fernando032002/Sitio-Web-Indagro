@@ -143,6 +143,62 @@
     height: 90%;
 }
 
+/* AUTOMATIZACIÓN: CARRUSEL A TODO EL ANCHO */
+
+.lista-productos.automatizacion-carrusel-activo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    gap: 0;
+}
+
+.lista-productos.automatizacion-carrusel-activo
+.automatizacion-carrusel {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 100%;
+    height: 730px;
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.automatizacion-carrusel img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* FLECHAS */
+
+.automatizacion-carrusel button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(18, 54, 108, 0.85);
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.automatizacion-anterior {
+    left: 20px;
+}
+
+.automatizacion-siguiente {
+    right: 20px;
+}
+
+.automatizacion-carrusel button:hover {
+    background: #12366c;
+}
 
 /* TABLETAS */
 
