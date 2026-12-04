@@ -157,7 +157,7 @@
     grid-column: 1 / -1;
     width: 100%;
     max-width: 100%;
-    height: 750px;
+    height: 890px;
     margin: 0;
     position: relative;
     overflow: hidden;
@@ -172,7 +172,7 @@
     object-position: center;
 }
 
-/* FLECHAS */
+/* Flechas tamaño y color */
 
 .automatizacion-carrusel button {
     position: absolute;
@@ -200,6 +200,41 @@
     background: #12366c;
 }
 
+/* =================================
+   CONTROL, POTENCIA y HIDRÁULICA
+   tamaño de cuadro
+================================= */
+
+.lista-productos.catalogo-control-unico {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+}
+
+.lista-productos.catalogo-control-unico .catalogo-producto-card {
+    width: 100%;
+    max-width: 100%;
+    grid-column: 1 / -1;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+}
+
+.lista-productos.catalogo-control-unico .catalogo-imagen {
+    width: 100%;
+    height: 850px;
+    padding: 0;
+    overflow: hidden;
+    background: transparent;
+}
+
+.lista-productos.catalogo-control-unico .catalogo-imagen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
 /* TABLETAS */
 
 @media (max-width: 1000px) {
