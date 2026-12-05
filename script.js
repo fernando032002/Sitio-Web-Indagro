@@ -308,6 +308,23 @@ if (backServices && serviceDetail && seccionProductos) {
 
 }
 
+// Clic en productos de la barra de navegación para regresar a los productos
+document.querySelectorAll('a[href="#productos"]').forEach((enlace) => {
+
+    enlace.addEventListener("click", () => {
+
+        // Ocultar el catálogo que está abierto
+        serviceDetail.classList.remove("mostrar");
+
+        // Mostrar nuevamente todas las categorías
+        seccionProductos.classList.remove("ocultar-categorias");
+
+        // Limpiar el catálogo anterior
+        listaProductos.replaceChildren();
+
+    });
+
+});
 
 /* =========================
    CARRUSEL AUTOMÁTICO - NOSOTROS
