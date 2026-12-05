@@ -298,3 +298,74 @@
         height: 350px;
     }
 }
+
+/* =================================
+   TODAS LAS IMÁGENES EN CELULAR
+================================= */
+
+@media (max-width: 600px) {
+
+    /* Catálogos abiertos */
+    .service-detail {
+        width: 100%;
+        max-width: 100%;
+        padding: 25px 12px;
+        box-sizing: border-box;
+    }
+
+    /* Contenedor de imágenes de productos */
+    .catalogo-imagen {
+        width: 100%;
+        height: auto !important;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    /* Imágenes de Control, Potencia e Hidráulica */
+    .lista-productos.catalogo-control-unico
+    .catalogo-imagen img {
+        width: 100%;
+        max-width: 100%;
+        height: auto !important;
+        object-fit: contain !important;
+        object-position: center;
+    }
+
+    /* Imágenes de productos normales */
+    .catalogo-producto-card img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    /* Carrusel de Automatización */
+    .lista-productos.automatizacion-carrusel-activo
+    .automatizacion-carrusel {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    .automatizacion-carrusel img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        object-fit: contain;
+        object-position: center;
+    }
+
+    /* Imágenes de las tarjetas principales de categorías */
+    .producto-imagen {
+        height: 190px;
+    }
+
+    .producto-imagen img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+    }
+
+}
