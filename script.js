@@ -1,4 +1,3 @@
-
 /* =========================
    MENÚ MÓVIL
 ========================= */
@@ -136,7 +135,7 @@ function mostrarCategoria(clave) {
 
     listaProductos.replaceChildren();
 
-    // Mostrar una sola imagen grande en Control Eléctrico.
+    // Muestra una sola imagen grande en Control Eléctrico.
     listaProductos.classList.toggle(
         "catalogo-control-unico",
         clave === "control" || clave == "potencia" || clave == "hidraulica"
@@ -319,7 +318,7 @@ document.querySelectorAll('a[href="#productos"]').forEach((enlace) => {
         // Mostrar nuevamente todas las categorías
         seccionProductos.classList.remove("ocultar-categorias");
 
-        // Limpiar el catálogo anterior
+        // Limpieza el catálogo anterior
         listaProductos.replaceChildren();
 
     });
@@ -421,7 +420,7 @@ if (carrusel) {
 
 
 /* =========================
-   MOSTRAR / OCULTAR CORREOS
+   MOSTRAR Y OCULTAR CORREOS
 ========================= */
 
 const btnCorreos = document.getElementById("btnCorreos");
@@ -445,3 +444,46 @@ if (btnCorreos && correos) {
     });
 
 }
+
+/* =========================
+   AVISO DE PRIVACIDAD
+========================= */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const enlaceAviso = document.getElementById("enlaceAvisoPrivacidad");
+
+    if (enlaceAviso) {
+
+        enlaceAviso.addEventListener("click", function (e) {
+
+            e.preventDefault();
+
+            document.body.classList.add("mostrando-aviso");
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        });
+
+    }
+
+    /* Regresar a las secciones desde la barra superior */
+
+    const enlacesMenu = document.querySelectorAll(
+        "#mainNav a, .logo a"
+    );
+
+    enlacesMenu.forEach(function (enlace) {
+
+        enlace.addEventListener("click", function () {
+
+            document.body.classList.remove("mostrando-aviso");
+
+        });
+
+    });
+
+});

@@ -1783,6 +1783,84 @@ CONTACTO RESPONSIVE
 
     transform: translateY(-3px);
 }
+
+/* =========================
+   AVISO DE PRIVACIDAD
+========================= */
+
+.aviso-privacidad {
+    display: none;
+    width: 100%;
+    min-height: 70vh;
+    padding: 60px 25px;
+    background: #ffffff;
+}
+
+.aviso-privacidad-contenido {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.aviso-privacidad h1 {
+    color: #12366c;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.aviso-privacidad h2 {
+    color: #12366c;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px;
+    margin-top: 30px;
+}
+
+.aviso-privacidad p {
+    color: #333333;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+/* Cuando se abre el aviso */
+
+body.mostrando-aviso .aviso-privacidad {
+    display: block;
+}
+
+/* Ocultar las secciones principales */
+
+body.mostrando-aviso .hero,
+body.mostrando-aviso .productos,
+body.mostrando-aviso .nosotros-page,
+body.mostrando-aviso .contact,
+body.mostrando-aviso .footer {
+    display: none !important;
+}
+
+/* Adaptación a celular */
+
+@media (max-width: 600px) {
+
+    .aviso-privacidad {
+        padding: 35px 18px;
+    }
+
+    .aviso-privacidad h1 {
+        font-size: 26px;
+    }
+
+    .aviso-privacidad h2 {
+        font-size: 19px;
+    }
+
+    .aviso-privacidad p {
+        font-size: 14px;
+    }
+
+}
 /* =========================
    FOOTER
 ========================= */
